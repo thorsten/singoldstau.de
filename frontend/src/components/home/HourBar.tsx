@@ -30,13 +30,16 @@ export function HourBar({ closures, t, pin }: { closures: Closure[]; t: number; 
           ? 'Voraussichtlich durchgehend oben. Ein Feiertag.'
           : `Voraussichtlich ${coming.length === 1 ? 'einmal' : `${coming.length}-mal`} unten, zusammen rund ${minutes(down)}. ${worth(down)}`}
       </p>
-      <div className="relative mt-5">
+      <div className="relative mt-10">
         <div className="hour-bar" role="img" aria-label={label}>
           {segments(closures, t, end).map(({ kind, from, to }) => (
             <i key={from} className={kind} style={{ width: `${((to - from) / HOUR) * 100}%` }} />
           ))}
         </div>
-        <div className="hour-pin" style={{ left: `${(pin / 60) * 100}%` }} aria-hidden="true" />
+        {/* Ohne Beschriftung sieht der Strich wie „jetzt“ aus; am Rand klappt das Schild nach innen */}
+        <div className="hour-pin" style={{ left: `${(pin / 60) * 100}%` }} aria-hidden="true">
+          <span className={pin < 8 ? 'start' : pin > 52 ? 'end' : ''}>{pin === 0 ? 'du, jetzt' : `du in ${pin} min`}</span>
+        </div>
         <div className="relative mt-2 h-6 text-sm tabular-nums text-muted" aria-hidden="true">
           <span className="absolute left-0">jetzt</span>
           {ticks(t).map(({ at, left }) => (

@@ -112,6 +112,23 @@
   border-radius: 2px;
   box-shadow: 0 0 0 2px var(--color-page);
 }
+.hour-pin span {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  translate: -50% 0;
+  padding: 1px 8px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.25rem;
+  white-space: nowrap;
+  /* Seitenfarbe als Schrift: auf dem helleren Blau des dunklen Themas reicht Weiß nicht für den Kontrast */
+  color: var(--color-page);
+  background: var(--color-link);
+  border-radius: 6px;
+}
+.hour-pin span.start { left: 0; translate: 0 0; border-bottom-left-radius: 0; }
+.hour-pin span.end { left: auto; right: 0; translate: 0 0; border-bottom-right-radius: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   .gate-ground, .scene .boom, .scene .train { transition: none; }

@@ -59,6 +59,14 @@ describe('HomePage', () => {
     expect(window.localStorage.getItem('singoldstau-minuten')).toBe('12');
   });
 
+  it('says at the bar that the line is you, not now', async () => {
+    mockApi();
+    await open();
+    expect(screen.getByText('du in 5 min')).toBeInTheDocument();
+    fireEvent.change(screen.getByRole('slider'), { target: { value: '0' } });
+    expect(screen.getByText('du, jetzt')).toBeInTheDocument();
+  });
+
   it('sends a report, believes it and pauses the buttons', async () => {
     const fetchMock = mockApi({ post: { at: NOW, matched: false } });
     await open();
