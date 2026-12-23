@@ -72,7 +72,6 @@ export function MethodologyPage() {
       <h2>Was die Prognose nicht weiß</h2>
       <ul className="list-disc space-y-1 pl-6">
         <li>Güterzüge und Züge, die in Schwabmünchen nicht halten. Aus Meldungen ergibt sich höchstens ein Hinweis auf die Uhrzeit.</li>
-        <li>Züge, die in Schwabmünchen enden: Die Tafel zeigt nur Abfahrten.</li>
         <li>Verspätungen der letzten rund sechs Minuten, so alt können die Zugdaten sein.</li>
         <li>Störungen an der Schranke selbst.</li>
       </ul>

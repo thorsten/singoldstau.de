@@ -51,8 +51,8 @@ vor dieser Spalte gelten als nicht `stale`.
 Schnittstelle der Bahn doppelt belasten. Preis: Der Sammler läuft alle fünf Minuten, dazu eine Minute Cache hier. Reicht das
 nicht, müsste Singoldtakt öfter abrufen, wenn ein Zug nahe ist.
 
-Die Tafel kennt nur Abfahrten. Züge, die in Schwabmünchen enden, fehlen deshalb; ob sie den Übergang überhaupt befahren, ist
-offen. Güterzüge und Durchfahrten fehlen in jedem Fall.
+Die Tafel kennt nur Abfahrten. Züge, die in Schwabmünchen enden, fehlen deshalb, befahren den Übergang aber auch nicht.
+Güterzüge und Durchfahrten fehlen in jedem Fall.
 
 Kein Cronjob: Die erste Anfrage je Minute holt die Tafel. Fällt Singoldtakt aus, bleibt der letzte Stand; ab 10 Minuten sagt
 die Seite, wie alt er ist, ab 30 Minuten gibt es keine Prognose mehr. Abgefahrene Züge bleiben fünf Minuten erhalten, weil die
