@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../schema.json
+cache:
+    pools:
+        # Abfahrtstafel von Singoldtakt; darf jederzeit verloren gehen
+        cache.board:
+            adapter: cache.adapter.filesystem
+        # Bremse für Meldungen, Schlüssel sind Hashes (App\Crossing\ReportThrottle)
+        cache.throttle:
+            adapter: cache.adapter.filesystem
+
+when@test:
+    cache:
+        pools:
+            # cache.throttle bleibt im Dateisystem: Der Array-Cache wird nach jeder Anfrage geleert
+            cache.board:
+                adapter: cache.adapter.array

@@ -1,0 +1,13 @@
+# Fachliche Konfiguration von Singoldstau
+parameters:
+    # So oft (Sekunden) wird die Abfahrtstafel höchstens bei Singoldtakt geholt; dort läuft der Sammler alle fünf Minuten
+    app.board.ttl: 60
+    # Meldungen: Bremse je Anschluss in Sekunden, und so lange gilt eine Meldung als aktuell
+    app.report.throttle: 20
+    app.report.recent: 600
+    # Dieselbe Kante nimmt ein Anschluss erst nach so vielen Sekunden wieder an: so lange zählt eine Meldung auf der
+    # Seite (REPORT_VALID in frontend/src/crossing/state.ts), und zwei gleiche sollen von zwei Anschlüssen kommen
+    app.report.repeat: 240
+    # Lernen: Median der letzten so vielen Meldungen je Richtung und Kante; der Schätzwert zählt wie prior_weight Meldungen
+    app.learn.window: 60
+    app.learn.prior_weight: 5

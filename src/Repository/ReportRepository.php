@@ -1,0 +1,76 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Repository;
+
+use App\Crossing\Direction;
+use App\Crossing\Edge;
+use App\Entity\Report;
+use DateTimeImmutable;
+use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\Persistence\ManagerRegistry;
+
+/**
+ * @extends ServiceEntityRepository<Report>
+ */
+final class ReportRepository extends ServiceEntityRepository
+{
+    public function __construct(ManagerRegistry $registry)
+    {
+        parent::__construct($registry, Report::class);
+    }
+
+    public function add(Report $report): void
+    {
+        $this->getEntityManager()->persist($report);
+        $this->getEntityManager()->flush();
+    }
+
+    /**
+     * Measured offsets, newest first. Only from trains with a live time: a delay nobody knew would look like a wrong
+     * offset.
+     *
+     * @return list<int>
+     */
+    public function latestOffsets(Direction $direction, Edge $edge, int $limit): array
+    {
+        /** @var list<array{offsetSeconds: int}> $rows */
+        $rows = $this
+            ->createQueryBuilder('r')
+            ->select('r.offsetSeconds')
+            ->where('r.direction = :direction')
+            ->andWhere('r.edge = :edge')
+            ->andWhere('r.live = true')
+            ->setParameter('direction', $direction->value)
+            ->setParameter('edge', $edge->value)
+            ->orderBy('r.reportedAt', 'DESC')
+            ->addOrderBy('r.id', 'DESC')
+            ->setMaxResults($limit)
+            ->getQuery()
+            ->getArrayResult();
+
+        return array_column($rows, 'offsetSeconds');
+    }
+
+    public function countMeasured(): int
+    {
+        return $this->count(['live' => true]);
+    }
+
+    /**
+     * @return list<Report> oldest first
+     */
+    public function since(DateTimeImmutable $since): array
+    {
+        /** @var list<Report> */
+        return $this
+            ->createQueryBuilder('r')
+            ->where('r.reportedAt > :since')
+            ->setParameter('since', $since, 'datetime_immutable')
+            ->orderBy('r.reportedAt', 'ASC')
+            ->addOrderBy('r.id', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
+}

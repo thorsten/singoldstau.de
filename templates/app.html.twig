@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    {# Theme vor dem ersten Paint setzen, damit nichts aufblitzt. Schlüssel wie in frontend/src/theme/theme.ts #}
+    <script>
+        (function () {
+            var theme;
+            try { theme = localStorage.getItem('singoldstau-theme'); } catch (e) {}
+            if (theme !== 'light' && theme !== 'dark') {
+                theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+    <title>{{ title }}</title>
+    <meta name="description" content="{{ description }}">
+    <meta name="theme-color" content="#1B2A5E">
+    <link rel="canonical" href="{{ canonical }}">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    {# Installierbar und offline lesbar: public/manifest.webmanifest und public/sw.js (Vorlage Singoldstrom) #}
+    <link rel="manifest" href="/manifest.webmanifest">
+    <meta name="apple-mobile-web-app-title" content="Singoldstau">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:site_name" content="Singoldstau">
+    <meta property="og:title" content="{{ title }}">
+    <meta property="og:description" content="{{ description }}">
+    <meta property="og:url" content="{{ canonical }}">
+    {# Vorschaubild ohne Zahlen, erzeugt mit frontend/scripts/og-image.mjs #}
+    <meta property="og:image" content="{{ app.request.schemeAndHttpHost }}/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Singoldstau – Isch se zu? Die Schranke am Bahnhof Schwabmünchen.">
+    <meta name="twitter:card" content="summary_large_image">
+    {% for href in fonts %}
+    <link rel="preload" href="{{ href }}" as="font" type="font/woff2" crossorigin="anonymous">
+    {% endfor %}
+    {{ vite_entry_link_tags('app') }}
+    {{ vite_entry_script_tags('app', { dependency: 'react' }) }}
+</head>
+<body>
+    <div id="app"></div>
+    <noscript>
+        <p style="padding:1rem;font-family:sans-serif">Singoldstau braucht JavaScript, um die Prognose für die Schranke anzuzeigen.</p>
+    </noscript>
+</body>
+</html>
