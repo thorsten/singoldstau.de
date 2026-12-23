@@ -116,17 +116,24 @@ jobs:
             commitlint.config.mjs
             **/node_modules/**
 
+      # Mit curl statt der FTP-Deploy-Action: Die brach hier zweimal an derselben Stelle ab (ECONNRESET beim ersten
+      # Upload, direkt nachdem ihre State-Datei auf dem Server fehlte), und für eine Datei braucht es keinen Abgleich.
       - name: Build-ID hochladen (schaltet auf den neuen Stand)
-        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          local-dir: ./deploy-env/
-          server-dir: ${{ vars.FTP_SERVER_DIR || './' }}
-          # Eigene State-Datei, sonst hielte dieser Schritt den Code des ersten für gelöscht
-          state-name: .ftp-deploy-env-state.json
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_SERVER_DIR: ${{ vars.FTP_SERVER_DIR || './' }}
+        run: |
+          # curl nimmt Pfade relativ zum Login-Verzeichnis, absolute brauchen einen zweiten Schrägstrich
+          case "${FTP_SERVER_DIR}" in
+            /*) remote="/${FTP_SERVER_DIR}" ;;
+            *) remote="/${FTP_SERVER_DIR#./}" ;;
+          esac
+          remote="${remote%/}/"
+          curl -sS --fail --ssl-reqd --retry 5 --retry-delay 10 --retry-all-errors \
+            --user "${FTP_USERNAME}:${FTP_PASSWORD}" \
+            -T deploy-env/.env.prod "ftp://${FTP_SERVER}${remote}.env.prod"
 
       - name: Migrationen ausführen
         env:

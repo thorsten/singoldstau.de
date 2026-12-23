@@ -25,7 +25,7 @@ Forks mit einem Branch namens `main`, lösen keinen Deploy aus. Aufbau wie bei S
 
 1. `composer install --no-dev`, Vite-Build, `.env.prod` mit `APP_BUILD_ID` (Hash des ausgecheckten Commits).
 2. FTP-Sync des Codes (inkrementell über die Sync-State-Datei der FTP-Deploy-Action), noch ohne `.env.prod`.
-3. `.env.prod` als eigener, letzter Upload (eigene State-Datei `.ftp-deploy-env-state.json`). Erst damit wechselt der Server
+3. `.env.prod` als eigener, letzter Upload mit curl (FTP über TLS, fünf Wiederholungen). Erst damit wechselt der Server
    auf das neue Cache-Verzeichnis; käme die Datei früher an, würde eine Anfrage mitten im Upload den Container aus halb altem
    Code bauen, und prod baut ihn nie neu.
 4. `POST /api/internal/migrate` mit Bearer-Token: führt Doctrine-Migrationen aus und löscht die Container-Caches älterer
