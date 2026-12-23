@@ -27,7 +27,7 @@ Prüfen wie die CI: `make check` (Mago, Migrationen gegen MariaDB mit `doctrine:
 ## API
 
 - `GET /api/forecast`: Schließungen der nächsten Stunden mit Zügen, Stand der Zugdaten, Meldungen der letzten zehn Minuten,
-  mittlerer Fehler der Prognose gegenüber den Meldungen
+  mittlerer Fehler der Prognose gegenüber den Meldungen, Zeiten mit häufigen Meldungen ohne Zug auf der Tafel
 - `POST /api/reports` mit `{"edge": "close"}` oder `{"edge": "open"}`: Meldung vom Übergang, höchstens eine je Anschluss alle
   20 Sekunden
 - `GET /api/meta`: Build und Stand der Zugdaten

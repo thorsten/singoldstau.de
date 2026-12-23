@@ -30,6 +30,21 @@ Vergleich mit den heutigen Werten wäre geschönt: Die sind aus genau diesen Mel
 Die Zahl ist nach oben begrenzt. Eine Meldung, die mehr als vier Minuten neben jeder vorhergesagten Schließung liegt, gehört zu
 keinem Zug und zählt nicht mit. Meldungen aus der Zeit vor dieser Spalte haben keinen Vergleichswert und fehlen ebenfalls.
 
+## Schließungen ohne bekannten Zug: Hinweis, keine Prognose
+
+Meldungen ohne passenden Zug zeigen, wann Güterzüge und Durchfahrten kommen. Der Tag ist in Viertelstunden geteilt (Ortszeit);
+wurde in einer davon an mindestens 3 der letzten 28 Tage ohne Zug gemeldet, nennt die Startseite sie unter „Vielleicht
+außerdem“. Gezählt werden Tage: Zu und auf eines Zuges sind zwei Meldungen, und eine Person an einem Tag soll keine Gewohnheit
+erzeugen. Die Schwellen sind gewählt, nicht gemessen.
+
+In Anzeige, Balken und Planer geht der Hinweis nicht ein: Ob der Zug heute fährt, weiß niemand, und ein „voraussichtlich
+unten“ aus drei Meldungen wäre mehr, als die Daten hergeben. **Offen:** Wochentage werden nicht unterschieden, obwohl
+Güterzüge am Wochenende seltener fahren dürften; und ein Zug, der mal um 14:13 und mal um 14:17 kommt, verteilt sich auf zwei
+Viertelstunden und braucht länger bis zur Schwelle.
+
+Meldungen bei zu alten Zugdaten bekommen `stale`: Ihnen fehlt der Zug nur, weil nicht zugeordnet wurde. Zeilen aus der Zeit
+vor dieser Spalte gelten als nicht `stale`.
+
 ## Zugdaten von Singoldtakt statt eigenem Sammler
 
 `/api/board` ist öffentlich und liefert Abfahrten mit Live-Zeit für drei Stunden. Ein zweiter Sammler würde dieselbe

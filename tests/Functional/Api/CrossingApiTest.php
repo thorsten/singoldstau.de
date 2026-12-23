@@ -127,6 +127,7 @@ final class CrossingApiTest extends WebTestCase
         static::assertSame($data['now'], $data['fetchedAt']);
         static::assertSame([0, []], [$data['measured'], $data['reports']]);
         static::assertSame(['reports' => 0, 'medianError' => null], $data['accuracy']);
+        static::assertSame([], $data['unknown']);
     }
 
     public function testAReportIsStoredWithItsTrainAndShownToOthers(): void
@@ -162,7 +163,32 @@ final class CrossingApiTest extends WebTestCase
         static::assertFalse($this->json($client)['matched']);
 
         static::assertNull($this->reports()->findAll()[0]->offsetSeconds);
+        static::assertFalse($this->reports()->findAll()[0]->stale);
         static::assertEquals(new Offsets(), $this->learner()->offsets());
+    }
+
+    public function testReportsWithoutTrainOnThreeDaysBecomeAHint(): void
+    {
+        $client = $this->browser('2026-12-23 12:15:54');
+        foreach (['2026-12-20 13:02', '2026-12-21 13:05', '2026-12-22 13:09', '2026-12-22 13:12'] as $utc) {
+            $this->reports()->add(new Report(new DateTimeImmutable($utc), Edge::Close));
+        }
+        // Found no train only because the train data was old: says nothing about the board
+        foreach (['2026-12-20 13:32', '2026-12-21 13:35', '2026-12-22 13:39'] as $utc) {
+            $this->reports()->add(new Report(new DateTimeImmutable($utc), Edge::Close, stale: true));
+        }
+
+        $client->request('GET', '/api/forecast');
+        $unknown = $this->json($client)['unknown'];
+        static::assertSame(
+            [['13:00:00', '13:15:00', 3, 28]],
+            array_map(static fn(array $closing): array => [
+                gmdate('H:i:s', $closing['from']),
+                gmdate('H:i:s', $closing['to']),
+                $closing['days'],
+                $closing['of'],
+            ], $unknown),
+        );
     }
 
     public function testAReportWhileTheTrainDataIsOldIsKeptButTeachesNothing(): void
@@ -173,6 +199,7 @@ final class CrossingApiTest extends WebTestCase
         static::assertFalse($this->json($client)['matched']);
 
         static::assertNull($this->reports()->findAll()[0]->offsetSeconds);
+        static::assertTrue($this->reports()->findAll()[0]->stale);
         static::assertEquals(new Offsets(), $this->learner()->offsets());
     }
 

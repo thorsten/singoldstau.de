@@ -13,3 +13,8 @@ parameters:
     app.learn.prior_weight: 5
     # Trefferquote: mittlerer Fehler (Median) über die letzten so vielen Meldungen mit Zug und Live-Zeit
     app.accuracy.window: 60
+    # Schließungen ohne Zug auf der Tafel: Hinweis, wenn in derselben Viertelstunde an min_days der letzten days Tage
+    # gemeldet wurde; gesucht wird horizon Sekunden voraus
+    app.unknown.days: 28
+    app.unknown.min_days: 3
+    app.unknown.horizon: 10800

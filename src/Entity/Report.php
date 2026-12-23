@@ -58,6 +58,9 @@ class Report
         #[ORM\Column(type: Types::STRING, length: 5, enumType: Edge::class)]
         public readonly Edge $edge,
         ?Measurement $measurement = null,
+        /** The train data was too old to assign a train, so a missing train says nothing about the timetable */
+        #[ORM\Column(type: Types::BOOLEAN, options: ['default' => false])]
+        public readonly bool $stale = false,
     ) {
         $train = $measurement?->train;
         $this->direction = $train?->direction;

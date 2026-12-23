@@ -10,6 +10,8 @@ use App\Crossing\Closure;
 use App\Crossing\Forecast;
 use App\Crossing\OffsetLearner;
 use App\Crossing\Train;
+use App\Crossing\UnknownClosing;
+use App\Crossing\UnknownClosingFinder;
 use App\Entity\Report;
 use App\Repository\ReportRepository;
 use Symfony\Component\Clock\ClockInterface;
@@ -32,6 +34,7 @@ final readonly class ForecastController
         private int $recentSeconds,
         #[Autowire('%app.accuracy.window%')]
         private int $accuracyWindow,
+        private UnknownClosingFinder $unknown,
     ) {}
 
     #[Route('/api/forecast', name: 'api_forecast', methods: ['GET'])]
@@ -61,6 +64,12 @@ final readonly class ForecastController
                     'crossesAt' => $forecast->crossesAt($train),
                 ], $closure->trains),
             ], $forecast->closures),
+            'unknown' => array_map(static fn(UnknownClosing $closing): array => [
+                'from' => $closing->from,
+                'to' => $closing->to,
+                'days' => $closing->days,
+                'of' => $closing->of,
+            ], $this->unknown->upcoming($now)),
             'measured' => $this->reports->countMeasured(),
             'accuracy' => ['reports' => $accuracy->reports, 'medianError' => $accuracy->medianError],
             'reports' => array_map(static fn(Report $report): array => [

@@ -4,6 +4,8 @@ export interface ForecastResponse {
   /** Stand der Zugdaten, null: noch nie geladen */
   fetchedAt: number | null;
   closures: Closure[];
+  /** Zeiten, zu denen die Schranke öfter ohne Zug auf der Tafel gemeldet wurde. Hinweis, keine Prognose */
+  unknown: UnknownClosing[];
   /** Zahl der Meldungen, aus denen gelernt wird */
   measured: number;
   accuracy: Accuracy;
@@ -25,6 +27,14 @@ export interface Closure {
   early: number;
   late: number;
   trains: Train[];
+}
+
+export interface UnknownClosing {
+  from: number;
+  to: number;
+  /** An so vielen der letzten `of` Tage kam in dieser Zeit eine Meldung ohne passenden Zug */
+  days: number;
+  of: number;
 }
 
 export interface Train {

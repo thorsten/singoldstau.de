@@ -27,6 +27,29 @@ describe('HomePage', () => {
     expect(screen.getByRole('img', { name: /13:26 bis 13:30/ })).toBeInTheDocument();
   });
 
+  it('lists times with frequent reports without a train, but only within the hour', async () => {
+    mockApi({
+      get: forecast({
+        unknown: [
+          { from: NOW + 2646, to: NOW + 3546, days: 4, of: 28 },
+          { from: NOW + 4446, to: NOW + 5346, days: 3, of: 28 },
+        ],
+      }),
+    });
+    await open();
+    const list = screen.getByRole('list', { name: 'Mögliche Schließungen ohne bekannten Zug' });
+    expect(list.children).toHaveLength(1);
+    expect(list).toHaveTextContent('14:00 – 14:15');
+    expect(list).toHaveTextContent('an 4 der letzten 28 Tage ohne Zug auf der Tafel gemeldet');
+    expect(word()).toBe('Oben');
+  });
+
+  it('shows no such list without such times', async () => {
+    mockApi();
+    await open();
+    expect(screen.queryByText('Vielleicht außerdem')).not.toBeInTheDocument();
+  });
+
   it('follows the clock and loads again every minute', async () => {
     const fetchMock = mockApi();
     await open();

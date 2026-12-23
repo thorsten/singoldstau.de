@@ -4,6 +4,7 @@ import { GateScene } from '../components/home/GateScene';
 import { HOUR, HourBar } from '../components/home/HourBar';
 import { Planner, readMinutes } from '../components/home/Planner';
 import { ReportPanel } from '../components/home/ReportPanel';
+import { UnknownList } from '../components/home/UnknownList';
 import { AGE_LIMIT, AGE_WARNING, applyReport, dataAge, upcoming, validReport, type GateView } from '../crossing/state';
 import { headline } from '../crossing/texts';
 import type { ForecastResponse, Report } from '../crossing/types';
@@ -91,6 +92,7 @@ export function HomePage() {
             Wann sie zugeht
           </h2>
           {closures !== null && <ClosureList closures={upcoming(closures, t, t + HOUR)} />}
+          {closures !== null && <UnknownList closings={(forecast?.unknown ?? []).filter(({ from, to }) => to > t && from < t + HOUR)} />}
         </section>
       </div>
       <ReportPanel onReport={setOwn} />

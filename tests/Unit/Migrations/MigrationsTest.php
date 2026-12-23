@@ -20,6 +20,7 @@ final class MigrationsTest extends TestCase
     {
         yield 'reports' => ['CREATE TABLE reports'];
         yield 'forecast offset' => ['ADD predicted_seconds'];
+        yield 'old train data' => ['ADD stale'];
     }
 
     #[DataProvider('statements')]

@@ -50,6 +50,17 @@ export function MethodologyPage() {
         von verschiedenen Internetanschlüssen dasselbe sagen. Sind die Zugdaten älter als zehn Minuten, wird eine Meldung
         keinem Zug zugeordnet und lehrt nichts.
       </p>
+      <h2>Schließungen ohne Zug auf der Tafel</h2>
+      <p>
+        Passt zu einer Meldung kein Zug, merkt sich SingoldStau nur die Uhrzeit. Kommt das in derselben Viertelstunde an
+        mindestens drei der letzten 28 Tage vor, steht diese Viertelstunde auf der Startseite unter „Vielleicht außerdem“.
+        Gezählt werden Tage, nicht Meldungen. Meldungen aus Zeiten mit zu alten Zugdaten zählen nicht mit, weil dann auch ein
+        bekannter Zug ohne Zuordnung bleibt.
+      </p>
+      <p>
+        Das ist ein Hinweis und keine Prognose: Anzeige, Balken und Planer rechnen weiter nur mit den Zügen von der Tafel.
+        Wochentage unterscheidet der Hinweis nicht.
+      </p>
       <h2>Wie gut die Prognose trifft</h2>
       <p>
         Jede zugeordnete Meldung wird mit der Prognose verglichen, die in dem Moment galt. {accuracyText(forecast?.accuracy ?? null, failed)}
@@ -60,7 +71,7 @@ export function MethodologyPage() {
       </p>
       <h2>Was die Prognose nicht weiß</h2>
       <ul className="list-disc space-y-1 pl-6">
-        <li>Güterzüge und Züge, die in Schwabmünchen nicht halten.</li>
+        <li>Güterzüge und Züge, die in Schwabmünchen nicht halten. Aus Meldungen ergibt sich höchstens ein Hinweis auf die Uhrzeit.</li>
         <li>Züge, die in Schwabmünchen enden: Die Tafel zeigt nur Abfahrten.</li>
         <li>Verspätungen der letzten rund sechs Minuten, so alt können die Zugdaten sein.</li>
         <li>Störungen an der Schranke selbst.</li>

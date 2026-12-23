@@ -76,6 +76,28 @@ final class ReportRepository extends ServiceEntityRepository
         return array_map(static fn(array $row): int => $row['offsetSeconds'] - $row['predictedSeconds'], $rows);
     }
 
+    /**
+     * When the barrier moved for a train the board did not know, as Unix timestamps. Reports that found no train
+     * only because the train data was old are left out.
+     *
+     * @return list<int>
+     */
+    public function withoutTrainSince(DateTimeImmutable $since): array
+    {
+        /** @var list<array{reportedAt: DateTimeImmutable}> $rows */
+        $rows = $this
+            ->createQueryBuilder('r')
+            ->select('r.reportedAt')
+            ->where('r.direction IS NULL')
+            ->andWhere('r.stale = false')
+            ->andWhere('r.reportedAt > :since')
+            ->setParameter('since', $since, 'datetime_immutable')
+            ->getQuery()
+            ->getArrayResult();
+
+        return array_map(static fn(array $row): int => $row['reportedAt']->getTimestamp(), $rows);
+    }
+
     public function countMeasured(): int
     {
         return $this->count(['live' => true]);

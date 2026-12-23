@@ -58,7 +58,7 @@ final readonly class ReportController
         $measurement = $current
             ? new Forecast($board->trains, $this->learner->offsets())->measure($edge, $now->getTimestamp())
             : null;
-        $this->reports->add(new Report($now, $edge, $measurement));
+        $this->reports->add(new Report($now, $edge, $measurement, !$current));
 
         return new JsonResponse(['at' => $now->getTimestamp(), 'matched' => null !== $measurement], 201);
     }
