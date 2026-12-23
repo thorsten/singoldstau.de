@@ -10,7 +10,7 @@ describe('App', () => {
 
   it('starts with a waiting barrier', () => {
     render(<App path="/" />);
-    expect(document.title).toBe('SingoldStau – Isch se zu?');
+    expect(document.title).toBe('SingoldStau – Bahnschranke oben oder unten?');
     expect(screen.getByRole('heading', { level: 1, name: 'Moment' })).toBeInTheDocument();
   });
 

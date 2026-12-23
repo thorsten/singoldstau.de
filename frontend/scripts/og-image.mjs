@@ -28,9 +28,9 @@ h1 em { font-style: normal; color: #abc950; }
 .band { position: absolute; left: 0; right: 0; bottom: 0; height: 16px; background: #abc950; }
 </style></head><body>
 <div class="logo">${logo}<span>Singold<strong>Stau</strong></span></div>
-<h1><em>Isch se zu?</em> Die Schranke am Bahnhof Schwabmünchen.</h1>
+<h1><em>Die Bahnschranke.</em><br>Oben oder unten?</h1>
 <div class="boom"></div>
-<div class="foot"><span>Prognose für die nächsten 60 Minuten</span><span>singoldstau.de</span></div>
+<div class="foot"><span>Schwabmünchen, die nächsten 60 Minuten</span><span>singoldstau.de</span></div>
 <div class="band"></div>
 </body></html>`;
 

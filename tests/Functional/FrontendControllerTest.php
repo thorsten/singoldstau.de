@@ -17,7 +17,7 @@ final class FrontendControllerTest extends WebTestCase
      */
     public static function pages(): iterable
     {
-        yield 'home' => ['/', 'SingoldStau – Isch se zu?'];
+        yield 'home' => ['/', 'SingoldStau – Bahnschranke oben oder unten?'];
         yield 'methodology' => ['/methodik', 'Methodik – SingoldStau'];
         yield 'imprint' => ['/impressum', 'Impressum – SingoldStau'];
         yield 'privacy' => ['/datenschutz', 'Datenschutz – SingoldStau'];

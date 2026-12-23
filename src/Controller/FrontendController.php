@@ -19,7 +19,7 @@ final class FrontendController extends AbstractController
 {
     private const array PAGES = [
         'home' => [
-            'title' => 'SingoldStau – Isch se zu?',
+            'title' => 'SingoldStau – Bahnschranke oben oder unten?',
             'description' => 'Ist die Schranke am Bahnhof Schwabmünchen oben oder unten? Prognose für die nächsten 60 Minuten.',
         ],
         'methodology' => [

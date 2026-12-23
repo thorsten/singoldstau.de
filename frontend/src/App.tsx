@@ -12,7 +12,7 @@ interface Route {
 }
 
 const ROUTES: Record<string, Route> = {
-  '/': { title: 'SingoldStau – Isch se zu?', render: () => <HomePage /> },
+  '/': { title: 'SingoldStau – Bahnschranke oben oder unten?', render: () => <HomePage /> },
   '/methodik': { title: 'Methodik – SingoldStau', render: () => <MethodologyPage /> },
   '/impressum': { title: 'Impressum – SingoldStau', render: () => <ImprintPage /> },
   '/datenschutz': { title: 'Datenschutz – SingoldStau', render: () => <PrivacyPage /> },

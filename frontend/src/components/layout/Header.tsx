@@ -11,7 +11,7 @@ export function Header() {
           <span>
             Singold<strong className="font-bold">Stau</strong>
           </span>
-          <span className="font-sans text-base tracking-normal text-white/85">Isch se zu?</span>
+          <span className="font-sans text-base tracking-normal text-white/85">Oben oder unten?</span>
         </a>
         <ThemeToggle />
       </div>
