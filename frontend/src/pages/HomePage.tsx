@@ -94,7 +94,7 @@ export function HomePage() {
         </section>
       </div>
       <ReportPanel onReport={setOwn} />
-      <div className="container-page mt-8 max-w-none">
+      <div className="container-page mt-8">
         <p className="max-w-2xl text-sm text-muted">
           <strong className="text-text">Das ist eine Prognose, kein Signal.</strong> Am Übergang zählen nur Schranke, Rotlicht und
           Andreaskreuz. Güterzüge und Züge ohne Halt kennt die Prognose nicht.{' '}
