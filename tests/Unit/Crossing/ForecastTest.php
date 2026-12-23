@@ -90,9 +90,17 @@ final class ForecastTest extends TestCase
         $forecast = new Forecast([$this->train(1000, Direction::Augsburg), $this->train(2500, Direction::South)]);
 
         $open = $forecast->measure(Edge::Open, self::T + 2550);
-        static::assertSame(['2500', 50], [$open?->train->number, $open?->offset]);
+        static::assertSame(['2500', 50, Offsets::SOUTH_OPEN], [
+            $open?->train->number,
+            $open?->offset,
+            $open?->predicted,
+        ]);
         $close = $forecast->measure(Edge::Close, self::T + 700);
-        static::assertSame(['1000', -300], [$close?->train->number, $close?->offset]);
+        static::assertSame(['1000', -300, Offsets::AUGSBURG_CLOSE], [
+            $close?->train->number,
+            $close?->offset,
+            $close?->predicted,
+        ]);
         static::assertNull($forecast->measure(Edge::Close, self::T + 1700));
     }
 

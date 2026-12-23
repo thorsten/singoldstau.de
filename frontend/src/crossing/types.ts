@@ -6,8 +6,16 @@ export interface ForecastResponse {
   closures: Closure[];
   /** Zahl der Meldungen, aus denen gelernt wird */
   measured: number;
+  accuracy: Accuracy;
   /** Meldungen der letzten zehn Minuten, älteste zuerst */
   reports: Report[];
+}
+
+/** Abstand zwischen Prognose und Meldungen, über die letzten Meldungen mit Zug und Live-Zeit */
+export interface Accuracy {
+  reports: number;
+  /** Median in Sekunden, null: noch zu wenige Meldungen */
+  medianError: number | null;
 }
 
 export interface Closure {

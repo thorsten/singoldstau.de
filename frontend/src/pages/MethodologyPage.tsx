@@ -1,7 +1,23 @@
 import { ExternalLink } from '../components/layout/ExternalLink';
+import type { Accuracy } from '../crossing/types';
+import { useForecast } from '../crossing/useForecast';
 import { ProsePage } from './ProsePage';
 
+/** Satz zur Trefferquote. null: noch nichts geladen, failed: und der Abruf ist gescheitert */
+export function accuracyText(accuracy: Accuracy | null, failed = false): string {
+  if (accuracy === null) {
+    return failed ? 'Die Zahl dazu ist gerade nicht zu haben.' : 'Die Zahl dazu wird geladen.';
+  }
+  if (accuracy.medianError === null) {
+    const have = accuracy.reports === 1 ? 'ist es eine' : `sind es ${accuracy.reports}`;
+    return `Dafür gibt es noch zu wenige Meldungen: Bisher ${have}, ab fünf steht hier eine Zahl.`;
+  }
+  const off = accuracy.medianError === 1 ? 'eine Sekunde' : `${accuracy.medianError} Sekunden`;
+  return `Bei den letzten ${accuracy.reports} Meldungen lag die Prognose im Mittel (Median) ${off} neben dem gemeldeten Zeitpunkt.`;
+}
+
 export function MethodologyPage() {
+  const { forecast, failed } = useForecast();
   return (
     <ProsePage title="Methodik">
       <p>
@@ -33,6 +49,14 @@ export function MethodologyPage() {
         Auf dem eigenen Gerät gilt eine Meldung sofort. Bei allen anderen ändert sie die Anzeige erst, wenn zwei Meldungen
         von verschiedenen Internetanschlüssen dasselbe sagen. Sind die Zugdaten älter als zehn Minuten, wird eine Meldung
         keinem Zug zugeordnet und lehrt nichts.
+      </p>
+      <h2>Wie gut die Prognose trifft</h2>
+      <p>
+        Jede zugeordnete Meldung wird mit der Prognose verglichen, die in dem Moment galt. {accuracyText(forecast?.accuracy ?? null, failed)}
+      </p>
+      <p>
+        Die Zahl sieht nur einen Teil der Fehler: Liegt eine Meldung mehr als vier Minuten neben jeder vorhergesagten
+        Schließung, gehört sie zu keinem Zug und fehlt hier. Und wer meldet, tippt nicht auf die Sekunde.
       </p>
       <h2>Was die Prognose nicht weiß</h2>
       <ul className="list-disc space-y-1 pl-6">

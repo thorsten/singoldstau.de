@@ -53,6 +53,29 @@ final class ReportRepository extends ServiceEntityRepository
         return array_column($rows, 'offsetSeconds');
     }
 
+    /**
+     * How many seconds later (positive) or earlier than forecast the barrier moved, newest first. Like the offsets
+     * only from trains with a live time.
+     *
+     * @return list<int>
+     */
+    public function latestErrors(int $limit): array
+    {
+        /** @var list<array{offsetSeconds: int, predictedSeconds: int}> $rows */
+        $rows = $this
+            ->createQueryBuilder('r')
+            ->select('r.offsetSeconds', 'r.predictedSeconds')
+            ->where('r.predictedSeconds IS NOT NULL')
+            ->andWhere('r.live = true')
+            ->orderBy('r.reportedAt', 'DESC')
+            ->addOrderBy('r.id', 'DESC')
+            ->setMaxResults($limit)
+            ->getQuery()
+            ->getArrayResult();
+
+        return array_map(static fn(array $row): int => $row['offsetSeconds'] - $row['predictedSeconds'], $rows);
+    }
+
     public function countMeasured(): int
     {
         return $this->count(['live' => true]);

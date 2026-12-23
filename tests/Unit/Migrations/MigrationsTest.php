@@ -19,6 +19,7 @@ final class MigrationsTest extends TestCase
     public static function statements(): iterable
     {
         yield 'reports' => ['CREATE TABLE reports'];
+        yield 'forecast offset' => ['ADD predicted_seconds'];
     }
 
     #[DataProvider('statements')]

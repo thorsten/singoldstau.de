@@ -21,6 +21,15 @@ das weniger als eine Minute Schließung, gilt für die Richtung wieder die Schä
 nicht, weil eine unbekannte Verspätung wie ein falscher Versatz aussähe. Zugart und Zugnummer werden mitgespeichert: So lässt
 sich später prüfen, ob RE und BRB sich unterscheiden.
 
+## Trefferquote: Fehler gegenüber der Prognose von damals
+
+Zu jeder zugeordneten Meldung steht in `reports`, welchen Versatz die Prognose in dem Moment erwartete. Der Abstand dazu ist
+der Fehler; `/methodik` zeigt den Median der Beträge über die letzten 60 Meldungen mit Live-Zeit, ab fünf Meldungen. Der
+Vergleich mit den heutigen Werten wäre geschönt: Die sind aus genau diesen Meldungen gelernt.
+
+Die Zahl ist nach oben begrenzt. Eine Meldung, die mehr als vier Minuten neben jeder vorhergesagten Schließung liegt, gehört zu
+keinem Zug und zählt nicht mit. Meldungen aus der Zeit vor dieser Spalte haben keinen Vergleichswert und fehlen ebenfalls.
+
 ## Zugdaten von Singoldtakt statt eigenem Sammler
 
 `/api/board` ist öffentlich und liefert Abfahrten mit Live-Zeit für drei Stunden. Ein zweiter Sammler würde dieselbe

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controller\Api;
 
 use App\Board\BoardProvider;
+use App\Crossing\Accuracy;
 use App\Crossing\Closure;
 use App\Crossing\Forecast;
 use App\Crossing\OffsetLearner;
@@ -29,6 +30,8 @@ final readonly class ForecastController
         private ClockInterface $clock,
         #[Autowire('%app.report.recent%')]
         private int $recentSeconds,
+        #[Autowire('%app.accuracy.window%')]
+        private int $accuracyWindow,
     ) {}
 
     #[Route('/api/forecast', name: 'api_forecast', methods: ['GET'])]
@@ -37,6 +40,7 @@ final readonly class ForecastController
         $now = $this->clock->now();
         $board = $this->boards->board();
         $forecast = new Forecast($board->trains, $this->learner->offsets());
+        $accuracy = new Accuracy($this->reports->latestErrors($this->accuracyWindow));
         $recent = $this->reports->since($now->modify(sprintf('-%d seconds', $this->recentSeconds)));
 
         $response = new JsonResponse([
@@ -58,6 +62,7 @@ final readonly class ForecastController
                 ], $closure->trains),
             ], $forecast->closures),
             'measured' => $this->reports->countMeasured(),
+            'accuracy' => ['reports' => $accuracy->reports, 'medianError' => $accuracy->medianError],
             'reports' => array_map(static fn(Report $report): array => [
                 'edge' => $report->edge->value,
                 'at' => $report->reportedAt->getTimestamp(),

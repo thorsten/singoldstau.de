@@ -35,6 +35,10 @@ class Report
     #[ORM\Column(type: Types::INTEGER, nullable: true)]
     public readonly ?int $offsetSeconds;
 
+    /** Offset the forecast expected when the report came in. Null also for rows from before this was kept */
+    #[ORM\Column(type: Types::INTEGER, nullable: true)]
+    public readonly ?int $predictedSeconds;
+
     #[ORM\Column(type: Types::STRING, length: 10, nullable: true)]
     public readonly ?string $trainType;
 
@@ -58,6 +62,7 @@ class Report
         $train = $measurement?->train;
         $this->direction = $train?->direction;
         $this->offsetSeconds = $measurement?->offset;
+        $this->predictedSeconds = $measurement?->predicted;
         $this->trainType = null === $train ? null : mb_substr($train->type, 0, 10);
         $this->trainNumber = null === $train ? null : mb_substr($train->number, 0, 20);
         $this->trainPlanned = null === $train

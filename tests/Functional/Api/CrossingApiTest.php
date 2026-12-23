@@ -126,6 +126,7 @@ final class CrossingApiTest extends WebTestCase
         static::assertCount(2, $data['closures'][2]['trains']);
         static::assertSame($data['now'], $data['fetchedAt']);
         static::assertSame([0, []], [$data['measured'], $data['reports']]);
+        static::assertSame(['reports' => 0, 'medianError' => null], $data['accuracy']);
     }
 
     public function testAReportIsStoredWithItsTrainAndShownToOthers(): void
@@ -135,10 +136,11 @@ final class CrossingApiTest extends WebTestCase
         static::assertTrue($this->json($client)['matched']);
 
         $report = $this->reports()->findAll()[0];
-        static::assertSame([Edge::Close, Direction::Augsburg, -300, 'RE', '57419', true, '2026-12-23 12:29'], [
+        static::assertSame([Edge::Close, Direction::Augsburg, -300, -270, 'RE', '57419', true, '2026-12-23 12:29'], [
             $report->edge,
             $report->direction,
             $report->offsetSeconds,
+            $report->predictedSeconds,
             $report->trainType,
             $report->trainNumber,
             $report->live,
@@ -209,7 +211,7 @@ final class CrossingApiTest extends WebTestCase
         self::assertResponseStatusCodeSame(415);
     }
 
-    private function learnFrom(int $count, Edge $edge, int $offset, ?int $delay = 0): void
+    private function learnFrom(int $count, Edge $edge, int $offset, ?int $delay = 0, int $predicted = -270): void
     {
         $planned = 1_798_027_200;
         $train = new Train(
@@ -222,7 +224,11 @@ final class CrossingApiTest extends WebTestCase
         );
         for ($i = 0; $i < $count; $i++) {
             $this->reports()->add(
-                new Report(new DateTimeImmutable('2026-12-23 12:00'), $edge, new Measurement($train, $offset)),
+                new Report(
+                    new DateTimeImmutable('2026-12-23 12:00'),
+                    $edge,
+                    new Measurement($train, $offset, $predicted),
+                ),
             );
         }
     }
@@ -244,5 +250,20 @@ final class CrossingApiTest extends WebTestCase
         static::bootKernel();
         $this->learnFrom(20, Edge::Close, -100, null);
         static::assertEquals(new Offsets(), $this->learner()->offsets());
+    }
+
+    public function testSaysHowFarTheForecastWasFromTheReports(): void
+    {
+        $client = $this->browser();
+        // Too few to say anything
+        $this->learnFrom(4, Edge::Close, -300);
+        $client->request('GET', '/api/forecast');
+        static::assertSame(['reports' => 4, 'medianError' => null], $this->json($client)['accuracy']);
+
+        // 30 seconds early four times, 50 late three times, no live time once: the middle of 30 30 30 30 50 50 50
+        $this->learnFrom(3, Edge::Open, -10, predicted: -60);
+        $this->learnFrom(1, Edge::Close, -900, null);
+        $client->request('GET', '/api/forecast');
+        static::assertSame(['reports' => 7, 'medianError' => 30], $this->json($client)['accuracy']);
     }
 }

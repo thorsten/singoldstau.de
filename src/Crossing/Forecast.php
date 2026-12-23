@@ -93,6 +93,6 @@ final readonly class Forecast
         }
         $train = $best->trainAt($edge);
 
-        return new Measurement($train, $at - $train->departure());
+        return new Measurement($train, $at - $train->departure(), $best->at($edge) - $train->departure());
     }
 }

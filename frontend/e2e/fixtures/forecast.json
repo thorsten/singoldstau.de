@@ -192,5 +192,9 @@
     }
   ],
   "measured": 0,
+  "accuracy": {
+    "reports": 0,
+    "medianError": null
+  },
   "reports": []
 }
