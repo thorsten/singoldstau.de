@@ -17,18 +17,14 @@
         "symfony/flex": "^2",
         "symfony/framework-bundle": "8.2.*",
         "symfony/http-client": "8.2.*",
-        "symfony/mailer": "8.2.*",
         "symfony/monolog-bundle": "^4.1",
         "symfony/runtime": "8.2.*",
-        "symfony/serializer": "8.2.*",
         "symfony/twig-bundle": "8.2.*",
-        "symfony/validator": "8.2.*",
         "symfony/yaml": "8.2.*"
     },
     "require-dev": {
         "carthage-software/mago": "^1.66",
         "dama/doctrine-test-bundle": "^8.8",
-        "doctrine/doctrine-fixtures-bundle": "^4.3",
         "phpunit/phpunit": "^13",
         "symfony/browser-kit": "8.2.*",
         "symfony/css-selector": "8.2.*"

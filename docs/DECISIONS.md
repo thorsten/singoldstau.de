@@ -3,9 +3,8 @@
 ## Vorlage: Singoldtakt, Stand `a223d2e`
 
 Übernommen: Kernel, Token-Prüfung für `/api/internal/*`, Migrations-Endpoint, Twig-Hülle, Theme-Umschalter, Hooks, CI, Deploy,
-Docker Compose, Mago, Playwright, Lighthouse, Service Worker. Entfernt: Sammler, Archiv, Statistik, Cron und Cron-Token.
-`composer.json` ist unverändert, deshalb sind einige Pakete dabei, die hier noch niemand braucht (Mailer, Validator,
-Serializer, Fixtures-Bundle).
+Docker Compose, Mago, Playwright, Lighthouse, Service Worker. Entfernt: Sammler, Archiv, Statistik, Cron und Cron-Token,
+dazu die Pakete, die hier niemand braucht (Mailer, Validator, Serializer, Fixtures-Bundle).
 
 Vorher gab es eine Fassung ohne Framework mit JSON-Dateien. Sie wurde vor dem ersten Einsatz durch diese ersetzt: Meldungen
 gehören in eine Datenbank, und Migrationen, Zugangsdaten und Deployment sind in Singoldtakt schon gelöst.
