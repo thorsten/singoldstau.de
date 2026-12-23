@@ -1,7 +1,9 @@
 import { ExternalLink } from '../components/layout/ExternalLink';
 import type { Accuracy } from '../crossing/types';
 import { useForecast } from '../crossing/useForecast';
+import { useTrainTypes } from '../crossing/useTrainTypes';
 import { ProsePage } from './ProsePage';
+import { TrainTypeTable } from './TrainTypeTable';
 
 /** Satz zur Trefferquote. null: noch nichts geladen, failed: und der Abruf ist gescheitert */
 export function accuracyText(accuracy: Accuracy | null, failed = false): string {
@@ -18,6 +20,7 @@ export function accuracyText(accuracy: Accuracy | null, failed = false): string 
 
 export function MethodologyPage() {
   const { forecast, failed } = useForecast();
+  const { trainTypes, failed: trainTypesFailed } = useTrainTypes();
   return (
     <ProsePage title="Methodik">
       <p>
@@ -69,6 +72,13 @@ export function MethodologyPage() {
         Die Zahl sieht nur einen Teil der Fehler: Liegt eine Meldung mehr als vier Minuten neben jeder vorhergesagten
         Schließung, gehört sie zu keinem Zug und fehlt hier. Und wer meldet, tippt nicht auf die Sekunde.
       </p>
+      <h2>RE und BRB im Vergleich</h2>
+      <p>
+        Die Prognose unterscheidet Zugarten bisher nicht. Ob sich das lohnen würde, zeigt die Tabelle: je Zugart der mittlere
+        Wert (Median) der letzten 60 Meldungen mit Live-Zeit, ab fünf Meldungen, ohne Schätzwert. Darüber steht, womit die
+        Prognose gerade rechnet.
+      </p>
+      <TrainTypeTable trainTypes={trainTypes} failed={trainTypesFailed} />
       <h2>Was die Prognose nicht weiß</h2>
       <ul className="list-disc space-y-1 pl-6">
         <li>Güterzüge und Züge, die in Schwabmünchen nicht halten. Aus Meldungen ergibt sich höchstens ein Hinweis auf die Uhrzeit.</li>

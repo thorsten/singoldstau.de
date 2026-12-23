@@ -16,6 +16,7 @@ const port = Number(process.env.E2E_PORT ?? 4173);
 /** Feste API-Antworten je Pfad mit Abfrage, aus e2e/fixtures */
 const API = {
   '/api/forecast': 'forecast.json',
+  '/api/train-types': 'train-types.json',
 };
 const fixturesDir = join(here, 'fixtures');
 

@@ -55,3 +55,26 @@ export interface Report {
   edge: Edge;
   at: number;
 }
+
+export type Direction = Train['direction'];
+
+/** Antwort von GET /api/train-types. Versatz in Sekunden zur Abfahrt, negativ: davor */
+export interface TrainTypesResponse {
+  /** Werte, mit denen die Prognose rechnet, über alle Zugarten gelernt */
+  model: Record<Direction, { close: number; open: number }>;
+  /** Je Zugart und Richtung, nur mit mindestens einer Meldung */
+  types: TrainTypeOffsets[];
+}
+
+export interface TrainTypeOffsets {
+  type: string;
+  direction: Direction;
+  close: OffsetSummary;
+  open: OffsetSummary;
+}
+
+export interface OffsetSummary {
+  reports: number;
+  /** Median der gemeldeten Versätze, null: noch zu wenige Meldungen */
+  median: number | null;
+}

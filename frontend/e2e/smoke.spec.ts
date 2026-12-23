@@ -74,6 +74,15 @@ test.describe('Startseite', () => {
     await expect(page).toHaveTitle('Impressum – SingoldStau');
   });
 
+  test('vergleicht auf der Methodik RE und BRB mit der Prognose', async ({ page }) => {
+    await page.goto('/methodik');
+    const table = page.getByRole('table');
+    await expect(table.getByRole('row')).toHaveCount(3);
+    await expect(table).toContainText('Nach Augsburg');
+    await expect(table).toContainText('4:30 vor der Abfahrt');
+    await expect(page.getByText('Bisher gibt es keine Meldung mit Live-Zeit, die einer Zugart zugeordnet ist.')).toBeVisible();
+  });
+
   test('meldet eine unbekannte Adresse als nicht gefunden', async ({ page }) => {
     await page.goto('/gibt-es-nicht');
     await expect(page.getByRole('heading', { level: 1 })).toContainText(/nicht gefunden/i);

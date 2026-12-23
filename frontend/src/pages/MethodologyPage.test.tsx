@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { forecast, mockApi } from '../test/api';
+import { forecast, mockApi, trainTypes } from '../test/api';
 import { accuracyText, MethodologyPage } from './MethodologyPage';
 
 describe('accuracyText', () => {
@@ -26,9 +26,20 @@ describe('MethodologyPage', () => {
     expect(await screen.findByText(/Bei den letzten 12 Meldungen .* 48 Sekunden neben/)).toBeInTheDocument();
   });
 
+  it('compares the train types', async () => {
+    mockApi({
+      types: trainTypes({
+        types: [{ type: 'BRB', direction: 'augsburg', close: { reports: 8, median: -250 }, open: { reports: 8, median: -50 } }],
+      }),
+    });
+    render(<MethodologyPage />);
+    expect(await screen.findByText('4:10 vor der Abfahrt, aus 8 Meldungen')).toBeInTheDocument();
+  });
+
   it('says so when the number does not arrive', async () => {
-    mockApi({ get: 500 });
+    mockApi({ get: 500, types: 500 });
     render(<MethodologyPage />);
     expect(await screen.findByText(/Die Zahl dazu ist gerade nicht zu haben\./)).toBeInTheDocument();
+    expect(await screen.findByText('Die Zahlen dazu sind gerade nicht zu haben.')).toBeInTheDocument();
   });
 });
