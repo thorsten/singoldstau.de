@@ -14,7 +14,7 @@ export function Footer() {
         <p className="max-w-2xl border-t border-line pt-6">
           Zugdaten: DB InfraGO AG, OpenBoards, über{' '}
           <a className="underline underline-offset-2 hover:text-text" href="https://www.singoldtakt.de">
-            Singoldtakt
+            SingoldTakt
           </a>
           . Karte: © OpenStreetMap-Mitwirkende. Ein privates Projekt aus Schwabmünchen, kein Angebot der Bahn, der BRB oder der
           Stadt.

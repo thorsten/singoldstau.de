@@ -42,7 +42,7 @@ export function MethodologyPage() {
       </ul>
       <h2>Quellen</h2>
       <p>
-        Zugdaten: DB InfraGO AG, OpenBoards, über <a href="https://www.singoldtakt.de">Singoldtakt</a>. Lage des Übergangs und
+        Zugdaten: DB InfraGO AG, OpenBoards, über <a href="https://www.singoldtakt.de">SingoldTakt</a>. Lage des Übergangs und
         Durchfahrtshöhen der Unterführungen: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a>.
       </p>
     </ProsePage>

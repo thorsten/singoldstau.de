@@ -43,8 +43,8 @@ export function PrivacyPage() {
       </p>
       <h2>Zugdaten</h2>
       <p>
-        Die Fahrplan- und Verspätungsdaten bezieht unser Server über das Schwesterprojekt Singoldtakt und liefert sie selbst aus.
-        Ihr Browser baut dafür keine Verbindung zur Deutschen Bahn oder zu Singoldtakt auf.
+        Die Fahrplan- und Verspätungsdaten bezieht unser Server über das Schwesterprojekt SingoldTakt und liefert sie selbst aus.
+        Ihr Browser baut dafür keine Verbindung zur Deutschen Bahn oder zu SingoldTakt auf.
       </p>
       <h2>Ihre Rechte</h2>
       <p>
