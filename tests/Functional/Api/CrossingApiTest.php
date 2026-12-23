@@ -238,14 +238,21 @@ final class CrossingApiTest extends WebTestCase
         self::assertResponseStatusCodeSame(415);
     }
 
-    private function learnFrom(int $count, Edge $edge, int $offset, ?int $delay = 0, int $predicted = -270): void
-    {
+    private function learnFrom(
+        int $count,
+        Edge $edge,
+        int $offset,
+        ?int $delay = 0,
+        int $predicted = -270,
+        string $type = 'RE',
+        Direction $direction = Direction::Augsburg,
+    ): void {
         $planned = 1_798_027_200;
         $train = new Train(
-            'RE',
+            $type,
             '1',
             'Augsburg Hbf',
-            Direction::Augsburg,
+            $direction,
             $planned,
             null === $delay ? null : $planned + $delay,
         );
@@ -292,5 +299,60 @@ final class CrossingApiTest extends WebTestCase
         $this->learnFrom(1, Edge::Close, -900, null);
         $client->request('GET', '/api/forecast');
         static::assertSame(['reports' => 7, 'medianError' => 30], $this->json($client)['accuracy']);
+    }
+
+    public function testComparesTrainTypesNextToTheModel(): void
+    {
+        $client = $this->browser();
+        $client->request('GET', '/api/train-types');
+        self::assertResponseIsSuccessful();
+        static::assertStringContainsString(
+            'max-age=300',
+            (string) $client->getResponse()->headers->get('Cache-Control'),
+        );
+        static::assertSame(
+            [
+                'model' => [
+                    'augsburg' => ['close' => Offsets::AUGSBURG_CLOSE, 'open' => Offsets::AUGSBURG_OPEN],
+                    'sued' => ['close' => Offsets::SOUTH_CLOSE, 'open' => Offsets::SOUTH_OPEN],
+                ],
+                'types' => [],
+            ],
+            $this->json($client),
+        );
+
+        $this->learnFrom(5, Edge::Close, -300);
+        $this->learnFrom(2, Edge::Open, -50);
+        $this->learnFrom(6, Edge::Close, -240, type: 'BRB');
+        $this->learnFrom(5, Edge::Open, 40, type: 'BRB', direction: Direction::South);
+        // No live time: teaches nothing and creates no type
+        $this->learnFrom(9, Edge::Close, -100, null, type: 'IC');
+        $client->request('GET', '/api/train-types');
+        $data = $this->json($client);
+        static::assertSame(
+            [
+                [
+                    'type' => 'BRB',
+                    'direction' => 'augsburg',
+                    'close' => ['reports' => 6, 'median' => -240],
+                    'open' => ['reports' => 0, 'median' => null],
+                ],
+                [
+                    'type' => 'RE',
+                    'direction' => 'augsburg',
+                    'close' => ['reports' => 5, 'median' => -300],
+                    'open' => ['reports' => 2, 'median' => null],
+                ],
+                [
+                    'type' => 'BRB',
+                    'direction' => 'sued',
+                    'close' => ['reports' => 0, 'median' => null],
+                    'open' => ['reports' => 5, 'median' => 40],
+                ],
+            ],
+            $data['types'],
+        );
+        // The model learns from all types together: median of 5 × −300 and 6 × −240, then (5 × −270 + 11 × −240) / 16
+        static::assertSame(['close' => -249, 'open' => -57], $data['model']['augsburg']);
     }
 }

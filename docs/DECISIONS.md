@@ -21,6 +21,14 @@ das weniger als eine Minute Schließung, gilt für die Richtung wieder die Schä
 nicht, weil eine unbekannte Verspätung wie ein falscher Versatz aussähe. Zugart und Zugnummer werden mitgespeichert: So lässt
 sich später prüfen, ob RE und BRB sich unterscheiden.
 
+## Zugarten: erst zeigen, dann entscheiden
+
+Ob RE und BRB die Schranke unterschiedlich lange schließen, ist nicht bekannt. `/methodik` zeigt je Zugart und Richtung
+den Median der letzten 60 Meldungen mit Live-Zeit, ab fünf Meldungen, und daneben die Werte des Modells. Ohne Schätzwert:
+Die Tabelle soll zeigen, was gemeldet wurde, nicht was erwartet wird. Die Prognose lernt weiter über alle Zugarten
+gemeinsam. Getrennt lernen lohnt sich erst, wenn die Tabelle über Wochen einen Unterschied zeigt, der größer ist als der
+mittlere Fehler; dann je Zugart nur mit eigener Mindestzahl, sonst gilt der gemeinsame Wert.
+
 ## Trefferquote: Fehler gegenüber der Prognose von damals
 
 Zu jeder zugeordneten Meldung steht in `reports`, welchen Versatz die Prognose in dem Moment erwartete. Der Abstand dazu ist

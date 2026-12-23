@@ -31,12 +31,13 @@ final class ReportRepository extends ServiceEntityRepository
      * Measured offsets, newest first. Only from trains with a live time: a delay nobody knew would look like a wrong
      * offset.
      *
+     * @param ?string $type only trains of this type, null: all
+     *
      * @return list<int>
      */
-    public function latestOffsets(Direction $direction, Edge $edge, int $limit): array
+    public function latestOffsets(Direction $direction, Edge $edge, int $limit, ?string $type = null): array
     {
-        /** @var list<array{offsetSeconds: int}> $rows */
-        $rows = $this
+        $query = $this
             ->createQueryBuilder('r')
             ->select('r.offsetSeconds')
             ->where('r.direction = :direction')
@@ -46,9 +47,12 @@ final class ReportRepository extends ServiceEntityRepository
             ->setParameter('edge', $edge->value)
             ->orderBy('r.reportedAt', 'DESC')
             ->addOrderBy('r.id', 'DESC')
-            ->setMaxResults($limit)
-            ->getQuery()
-            ->getArrayResult();
+            ->setMaxResults($limit);
+        if (null !== $type) {
+            $query->andWhere('r.trainType = :type')->setParameter('type', $type);
+        }
+        /** @var list<array{offsetSeconds: int}> $rows */
+        $rows = $query->getQuery()->getArrayResult();
 
         return array_column($rows, 'offsetSeconds');
     }
@@ -96,6 +100,26 @@ final class ReportRepository extends ServiceEntityRepository
             ->getArrayResult();
 
         return array_map(static fn(array $row): int => $row['reportedAt']->getTimestamp(), $rows);
+    }
+
+    /**
+     * Train types with at least one report that teaches something, sorted.
+     *
+     * @return list<string>
+     */
+    public function measuredTypes(): array
+    {
+        /** @var list<array{trainType: string}> $rows */
+        $rows = $this
+            ->createQueryBuilder('r')
+            ->select('DISTINCT r.trainType')
+            ->where('r.live = true')
+            ->andWhere('r.trainType IS NOT NULL')
+            ->orderBy('r.trainType', 'ASC')
+            ->getQuery()
+            ->getArrayResult();
+
+        return array_column($rows, 'trainType');
     }
 
     public function countMeasured(): int
