@@ -1,3 +1,4 @@
+import { ExternalLink } from '../components/layout/ExternalLink';
 import { ProsePage } from './ProsePage';
 
 export function MethodologyPage() {
@@ -42,8 +43,8 @@ export function MethodologyPage() {
       </ul>
       <h2>Quellen</h2>
       <p>
-        Zugdaten: DB InfraGO AG, OpenBoards, über <a href="https://www.singoldtakt.de">SingoldTakt</a>. Lage des Übergangs und
-        Durchfahrtshöhen der Unterführungen: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a>.
+        Zugdaten: DB InfraGO AG, OpenBoards, über <ExternalLink href="https://www.singoldtakt.de">SingoldTakt</ExternalLink>. Lage des Übergangs und
+        Durchfahrtshöhen der Unterführungen: © <ExternalLink href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</ExternalLink>.
       </p>
     </ProsePage>
   );

@@ -1,3 +1,5 @@
+import { ExternalLink } from './ExternalLink';
+
 const LINK = 'inline-flex min-h-11 items-center underline underline-offset-2 hover:text-text';
 
 const PAGES = [
@@ -13,9 +15,9 @@ export function Footer() {
       <div className="container-page">
         <p className="max-w-2xl border-t border-line pt-6">
           Zugdaten: DB InfraGO AG, OpenBoards, über{' '}
-          <a className="underline underline-offset-2 hover:text-text" href="https://www.singoldtakt.de">
+          <ExternalLink className="underline underline-offset-2 hover:text-text" href="https://www.singoldtakt.de">
             SingoldTakt
-          </a>
+          </ExternalLink>
           . Karte: © OpenStreetMap-Mitwirkende. Ein privates Projekt aus Schwabmünchen, kein Angebot der Bahn, der BRB oder der
           Stadt.
         </p>
