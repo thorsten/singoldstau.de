@@ -24,8 +24,8 @@ class BoardClient
     ) {}
 
     /**
-     * @return Board|null null when Singoldtakt gives no usable answer. fetchedAt is when Singoldtakt put the data
-     *                    together (generatedAt), null when it does not say
+     * @return Board|null null when Singoldtakt gives no usable answer. fetchedAt is when Singoldtakt answered
+     *                    (generatedAt), not when its collector last ran; null when it does not say
      */
     public function fetch(): ?Board
     {

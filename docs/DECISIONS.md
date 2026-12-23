@@ -79,10 +79,9 @@ können überholt sein, und der gelernte Versatz wäre um genauso viel falsch.
 
 ## Alter der Zugdaten
 
-`fetchedAt` ist der Stand der Daten bei Singoldtakt (`generatedAt` in `/api/board`), nicht der Zeitpunkt unserer Anfrage, und nie
-jünger als die Anfrage. Sonst bliebe die Seite ohne Hinweis, wenn Singoldtakt antwortet, aber sein Sammler steht. **Offen:** ob
-`generatedAt` wirklich der letzte Lauf des Sammlers ist oder nur der Zeitpunkt der Antwort, ist nicht geprüft. Im zweiten Fall
-ändert die Regel nichts.
+`fetchedAt` ist `generatedAt` aus `/api/board`, nie jünger als unsere Anfrage. `generatedAt` ist der Zeitpunkt der Antwort,
+nicht der letzte Lauf des Sammlers. Ein Ausfall von Singoldtakt fällt damit auf, ein stehender Sammler nicht: Dann zeigt die
+Seite alte Verspätungen ohne Hinweis. **Offen:** Dafür bräuchte `/api/board` ein Feld mit dem letzten Lauf des Sammlers.
 
 ## Zeiten als Unix-Sekunden
 
