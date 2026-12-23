@@ -45,7 +45,7 @@ describe('HomePage', () => {
   it('does not take the time of an old answer from the service worker for the clock of the server', async () => {
     // Weak signal: the request fails, public/sw.js answers with what it stored four minutes ago
     const stored = JSON.stringify(forecast({ now: NOW - 240, fetchedAt: NOW - 240 }));
-    vi.stubGlobal('fetch', vi.fn(() => Promise.resolve(new Response(stored, { headers: { 'X-Singoldstau-Cached': '1' } }))));
+    vi.stubGlobal('fetch', vi.fn(() => Promise.resolve(new Response(stored, { headers: { 'X-SingoldStau-Cached': '1' } }))));
     await open();
     // 13:15:54 on the device, not 13:11:54
     expect(screen.getByText(/noch 11 Minuten, bis gegen 13:26/)).toBeInTheDocument();

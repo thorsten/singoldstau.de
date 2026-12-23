@@ -1,4 +1,4 @@
-# Fachliche Konfiguration von Singoldstau
+# Fachliche Konfiguration von SingoldStau
 parameters:
     # So oft (Sekunden) wird die Abfahrtstafel höchstens bei Singoldtakt geholt; dort läuft der Sammler alle fünf Minuten
     app.board.ttl: 60

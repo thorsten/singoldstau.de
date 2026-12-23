@@ -1,4 +1,4 @@
-# Singoldstau
+# SingoldStau
 
 Prognose für den Bahnübergang Landsberger Straße (St 2027) am Bahnhof Schwabmünchen: Ist die Schranke oben oder unten, jetzt
 und in den nächsten 60 Minuten? Schwesterprojekt von Singoldtakt (`thorsten/singoldtakt.de`), das die Vorlage für Aufbau,

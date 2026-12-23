@@ -26,7 +26,7 @@ export function useForecast(): LoadedForecast {
       const forecast = (await response.json()) as ForecastResponse;
       // Ohne Netz antwortet der Service Worker mit dem letzten Stand und kennzeichnet ihn (public/sw.js). Dessen
       // Uhrzeit ist alt; navigator.onLine allein merkt das bei schwachem Empfang nicht
-      const cached = response.headers.has('X-Singoldstau-Cached');
+      const cached = response.headers.has('X-SingoldStau-Cached');
       setLoaded((previous) => {
         if (cached || !navigator.onLine || forecast.now === previous.forecast?.now) {
           return { ...previous, forecast, failed: false };

@@ -25,7 +25,7 @@ h1 em { font-style: normal; color: #abc950; }
 .boom { height: 44px; margin-left: -80px; width: 1000px; border-radius: 0 22px 22px 0; background: repeating-linear-gradient(115deg, #fff 0 70px, #d8352c 70px 140px); }
 .band { position: absolute; left: 0; right: 0; bottom: 0; height: 16px; background: #abc950; }
 </style></head><body>
-<div class="logo"><span>Singold<strong>stau</strong></span></div>
+<div class="logo"><span>Singold<strong>Stau</strong></span></div>
 <h1><em>Isch se zu?</em> Die Schranke am Bahnhof Schwabmünchen.</h1>
 <div class="boom"></div>
 <div class="foot"><span>Prognose für die nächsten 60 Minuten</span><span>singoldstau.de</span></div>

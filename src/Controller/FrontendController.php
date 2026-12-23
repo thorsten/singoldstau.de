@@ -19,20 +19,20 @@ final class FrontendController extends AbstractController
 {
     private const array PAGES = [
         'home' => [
-            'title' => 'Singoldstau – Isch se zu?',
+            'title' => 'SingoldStau – Isch se zu?',
             'description' => 'Ist die Schranke am Bahnhof Schwabmünchen oben oder unten? Prognose für die nächsten 60 Minuten.',
         ],
         'methodology' => [
-            'title' => 'Methodik – Singoldstau',
-            'description' => 'Wie Singoldstau aus den Abfahrten am Bahnhof berechnet, wann die Schranke schließt, und was die Prognose nicht weiß.',
+            'title' => 'Methodik – SingoldStau',
+            'description' => 'Wie SingoldStau aus den Abfahrten am Bahnhof berechnet, wann die Schranke schließt, und was die Prognose nicht weiß.',
         ],
         'imprint' => [
-            'title' => 'Impressum – Singoldstau',
-            'description' => 'Impressum von Singoldstau.',
+            'title' => 'Impressum – SingoldStau',
+            'description' => 'Impressum von SingoldStau.',
         ],
         'privacy' => [
-            'title' => 'Datenschutz – Singoldstau',
-            'description' => 'Datenschutzerklärung von Singoldstau: keine Cookies, kein Tracking.',
+            'title' => 'Datenschutz – SingoldStau',
+            'description' => 'Datenschutzerklärung von SingoldStau: keine Cookies, kein Tracking.',
         ],
     ];
 

@@ -7,7 +7,7 @@ export function Header() {
       <div className="container-page flex items-center justify-between gap-4 py-3">
         <a href="/" className="inline-flex min-h-11 flex-wrap items-baseline content-center gap-x-3 font-display text-xl tracking-tight">
           <span>
-            Singold<strong className="font-bold">stau</strong>
+            Singold<strong className="font-bold">Stau</strong>
           </span>
           <span className="font-sans text-base tracking-normal text-white/85">Isch se zu?</span>
         </a>

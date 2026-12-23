@@ -1,4 +1,4 @@
-# Singoldstau – Abkürzungen für die lokale Entwicklung
+# SingoldStau – Abkürzungen für die lokale Entwicklung
 # Alle Befehle laufen in den Docker-Containern.
 
 DC      = docker compose

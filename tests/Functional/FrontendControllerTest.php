@@ -17,10 +17,10 @@ final class FrontendControllerTest extends WebTestCase
      */
     public static function pages(): iterable
     {
-        yield 'home' => ['/', 'Singoldstau – Isch se zu?'];
-        yield 'methodology' => ['/methodik', 'Methodik – Singoldstau'];
-        yield 'imprint' => ['/impressum', 'Impressum – Singoldstau'];
-        yield 'privacy' => ['/datenschutz', 'Datenschutz – Singoldstau'];
+        yield 'home' => ['/', 'SingoldStau – Isch se zu?'];
+        yield 'methodology' => ['/methodik', 'Methodik – SingoldStau'];
+        yield 'imprint' => ['/impressum', 'Impressum – SingoldStau'];
+        yield 'privacy' => ['/datenschutz', 'Datenschutz – SingoldStau'];
     }
 
     #[DataProvider('pages')]
@@ -96,7 +96,7 @@ final class FrontendControllerTest extends WebTestCase
         self::assertResponseIsSuccessful();
         static::assertStringContainsString('no-store', (string) $client->getResponse()->headers->get('Cache-Control'));
         $data = json_decode((string) $client->getResponse()->getContent(), true);
-        static::assertSame('Singoldstau', $data['name']);
+        static::assertSame('SingoldStau', $data['name']);
         static::assertNull($data['fetchedAt']);
     }
 }

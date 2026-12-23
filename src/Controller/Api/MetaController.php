@@ -24,7 +24,7 @@ final readonly class MetaController
     public function __invoke(): JsonResponse
     {
         $response = new JsonResponse([
-            'name' => 'Singoldstau',
+            'name' => 'SingoldStau',
             'build' => null === $this->buildId || '' === $this->buildId ? null : $this->buildId,
             'fetchedAt' => $this->boards->board()->fetchedAt,
         ]);

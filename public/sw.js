@@ -1,12 +1,12 @@
 /*
- * Service Worker von Singoldstau: macht die Seite installierbar und offline lesbar.
+ * Service Worker von SingoldStau: macht die Seite installierbar und offline lesbar.
  * Liegt bewusst außerhalb von Vite in public/, damit sein Scope die ganze Seite ist.
  *
  * - Seiten: erst Netz, offline die zuletzt geladene Fassung (sonst die Startseite; React routet per Pfad)
  * - /favicon.svg: erst Netz, offline aus dem Cache (sonst fehlt das Symbol im Tab)
  * - /build/*: Dateinamen tragen Hashes, also erst Cache
  * - /api/*: erst Netz, offline die letzten Daten (die Seite sagt dazu, dass es der zuletzt geladene Stand ist),
- *   gekennzeichnet mit X-Singoldstau-Cached, damit die Seite daraus keine Uhrzeit ableitet (useForecast.ts)
+ *   gekennzeichnet mit X-SingoldStau-Cached, damit die Seite daraus keine Uhrzeit ableitet (useForecast.ts)
  * - alles andere (/api/internal/*, fremde Hosts, Bilder und Icons in public/) läuft am Service Worker vorbei
  */
 const VERSION = 'v1';
@@ -38,7 +38,7 @@ self.addEventListener('activate', (event) => {
 /** Kopie einer Antwort aus dem Cache mit Kennzeichen */
 function marked(response) {
   const headers = new Headers(response.headers);
-  headers.set('X-Singoldstau-Cached', '1');
+  headers.set('X-SingoldStau-Cached', '1');
   return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
 }
 

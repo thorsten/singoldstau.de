@@ -10,15 +10,15 @@ describe('App', () => {
 
   it('starts with a waiting barrier', () => {
     render(<App path="/" />);
-    expect(document.title).toBe('Singoldstau – Isch se zu?');
+    expect(document.title).toBe('SingoldStau – Isch se zu?');
     expect(screen.getByRole('heading', { level: 1, name: 'Moment' })).toBeInTheDocument();
   });
 
   it.each([
-    ['/impressum', 'Impressum – Singoldstau', 'Impressum'],
-    ['/methodik', 'Methodik – Singoldstau', 'Methodik'],
-    ['/datenschutz/', 'Datenschutz – Singoldstau', 'Datenschutz'],
-    ['/gibt-es-nicht', 'Seite nicht gefunden – Singoldstau', 'Seite nicht gefunden'],
+    ['/impressum', 'Impressum – SingoldStau', 'Impressum'],
+    ['/methodik', 'Methodik – SingoldStau', 'Methodik'],
+    ['/datenschutz/', 'Datenschutz – SingoldStau', 'Datenschutz'],
+    ['/gibt-es-nicht', 'Seite nicht gefunden – SingoldStau', 'Seite nicht gefunden'],
   ])('renders %s', (path, title, heading) => {
     render(<App path={path} />);
     expect(document.title).toBe(title);

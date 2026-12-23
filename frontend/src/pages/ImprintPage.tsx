@@ -19,7 +19,7 @@ export function ImprintPage() {
       <p>Thorsten Rinne, Anschrift wie oben</p>
       <h2>Hinweis</h2>
       <p>
-        Singoldstau ist ein privates Projekt aus Schwabmünchen und kein Angebot der Deutschen Bahn, der Bayerischen Regiobahn
+        SingoldStau ist ein privates Projekt aus Schwabmünchen und kein Angebot der Deutschen Bahn, der Bayerischen Regiobahn
         (BRB) oder der Stadt Schwabmünchen.
       </p>
     </ProsePage>

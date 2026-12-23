@@ -33,11 +33,11 @@ describe('public/sw.js', () => {
   it('marks an API answer from the cache, so the page does not read the time from it', async () => {
     const { get, net } = worker();
     const live = await get('/api/forecast');
-    expect(live.headers.has('X-Singoldstau-Cached')).toBe(false);
+    expect(live.headers.has('X-SingoldStau-Cached')).toBe(false);
 
     net.online = false;
     const cached = await get('/api/forecast');
-    expect(cached.headers.get('X-Singoldstau-Cached')).toBe('1');
+    expect(cached.headers.get('X-SingoldStau-Cached')).toBe('1');
     expect(await cached.json()).toEqual({ now: 1 });
   });
 

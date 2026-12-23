@@ -4,7 +4,7 @@ export function MethodologyPage() {
   return (
     <ProsePage title="Methodik">
       <p>
-        Niemand veröffentlicht, wann eine Schranke schließt. Singoldstau rechnet es aus den Abfahrtszeiten am Bahnhof
+        Niemand veröffentlicht, wann eine Schranke schließt. SingoldStau rechnet es aus den Abfahrtszeiten am Bahnhof
         Schwabmünchen aus.
       </p>
       <h2>Warum die Richtung zählt</h2>
@@ -25,7 +25,7 @@ export function MethodologyPage() {
       <h2>Was die Meldungen bewirken</h2>
       <p>
         Jede Meldung „Geht gerade zu“ oder „Geht gerade auf“ wird dem passenden Zug zugeordnet, wenn einer höchstens vier
-        Minuten entfernt ist. Aus den letzten 60 Meldungen je Richtung nimmt Singoldstau den mittleren Wert (Median); der
+        Minuten entfernt ist. Aus den letzten 60 Meldungen je Richtung nimmt SingoldStau den mittleren Wert (Median); der
         Schätzwert zählt dabei wie fünf Meldungen. Meldungen zu Zügen ohne Live-Zeit zählen nicht mit.
       </p>
       <p>

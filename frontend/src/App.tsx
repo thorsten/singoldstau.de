@@ -12,10 +12,10 @@ interface Route {
 }
 
 const ROUTES: Record<string, Route> = {
-  '/': { title: 'Singoldstau – Isch se zu?', render: () => <HomePage /> },
-  '/methodik': { title: 'Methodik – Singoldstau', render: () => <MethodologyPage /> },
-  '/impressum': { title: 'Impressum – Singoldstau', render: () => <ImprintPage /> },
-  '/datenschutz': { title: 'Datenschutz – Singoldstau', render: () => <PrivacyPage /> },
+  '/': { title: 'SingoldStau – Isch se zu?', render: () => <HomePage /> },
+  '/methodik': { title: 'Methodik – SingoldStau', render: () => <MethodologyPage /> },
+  '/impressum': { title: 'Impressum – SingoldStau', render: () => <ImprintPage /> },
+  '/datenschutz': { title: 'Datenschutz – SingoldStau', render: () => <PrivacyPage /> },
 };
 
 export function normalizePath(path: string): string {
@@ -24,7 +24,7 @@ export function normalizePath(path: string): string {
 }
 
 export function App({ path }: { path: string }) {
-  const route = ROUTES[normalizePath(path)] ?? { title: 'Seite nicht gefunden – Singoldstau', render: () => <NotFoundPage /> };
+  const route = ROUTES[normalizePath(path)] ?? { title: 'Seite nicht gefunden – SingoldStau', render: () => <NotFoundPage /> };
   document.title = route.title;
 
   return <PageShell>{route.render()}</PageShell>;

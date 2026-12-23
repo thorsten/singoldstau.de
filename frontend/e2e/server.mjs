@@ -76,8 +76,8 @@ function shell() {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <script>(function () { ${themeScript} document.documentElement.setAttribute('data-theme', theme); })();</script>
-    <title>Singoldstau</title>
-    <meta name="description" content="Testserver für Singoldstau: der Vite-Build mit festen Beispieldaten.">
+    <title>SingoldStau</title>
+    <meta name="description" content="Testserver für SingoldStau: der Vite-Build mit festen Beispieldaten.">
     <meta name="theme-color" content="#1B2A5E">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -152,5 +152,5 @@ createServer((request, response) => {
   }
   send(request, response, 200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=300' }, Buffer.from(shell()));
 }).listen(port, () => {
-  console.log(`Singoldstau-Testserver auf http://127.0.0.1:${port}`);
+  console.log(`SingoldStau-Testserver auf http://127.0.0.1:${port}`);
 });

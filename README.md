@@ -1,6 +1,6 @@
 # singoldstau.de
 
-**Isch se zu?** Singoldstau sagt voraus, ob die Schranke am Bahnhof Schwabmünchen oben oder unten ist, jetzt und in den
+**Isch se zu?** SingoldStau sagt voraus, ob die Schranke am Bahnhof Schwabmünchen oben oder unten ist, jetzt und in den
 nächsten 60 Minuten. Wer davorsteht, kann melden, wann sie auf- oder zugeht; daraus lernt die Prognose die echten
 Schließzeiten. Schwesterprojekt von [Singoldtakt](https://www.singoldtakt.de) und [Singoldstrom](https://www.singoldstrom.de).
 

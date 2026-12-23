@@ -33,7 +33,7 @@ class BoardClient
             $data = $this->httpClient->request('GET', $this->url, [
                 'timeout' => 6,
                 'max_duration' => 10,
-                'headers' => ['User-Agent' => 'Singoldstau'],
+                'headers' => ['User-Agent' => 'SingoldStau'],
             ])->toArray();
         } catch (ExceptionInterface) {
             return null;

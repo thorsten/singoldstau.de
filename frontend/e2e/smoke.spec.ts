@@ -4,7 +4,7 @@ test.describe('Startseite', () => {
   test('zeigt Zustand, Stunde und Schließungen', async ({ page }) => {
     await page.goto('/');
 
-    await expect(page).toHaveTitle('Singoldstau – Isch se zu?');
+    await expect(page).toHaveTitle('SingoldStau – Isch se zu?');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Oben');
     await expect(page.getByText('Voraussichtlich noch 11 Minuten, bis gegen 13:26.')).toBeVisible();
     await expect(page.getByRole('list', { name: 'Schließungen' }).getByRole('listitem')).toHaveCount(4);
@@ -71,7 +71,7 @@ test.describe('Startseite', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Methodik');
 
     await page.getByRole('contentinfo').getByRole('link', { name: 'Impressum' }).click();
-    await expect(page).toHaveTitle('Impressum – Singoldstau');
+    await expect(page).toHaveTitle('Impressum – SingoldStau');
   });
 
   test('meldet eine unbekannte Adresse als nicht gefunden', async ({ page }) => {
