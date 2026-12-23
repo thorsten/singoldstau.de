@@ -1,0 +1,119 @@
+/* Schranke: Farbe des Kopfs, Szene und Schrankenbaum. Zustand auf <html data-gate>, gesetzt in pages/HomePage.tsx */
+:root {
+  --gate-ground: var(--sg-hero);
+  --gate-red: #c93a32;
+  --gate-white: #ffffff;
+}
+[data-theme='dark'] {
+  --gate-red: #e2544c;
+  --gate-white: #f2f4fa;
+}
+[data-gate='down'],
+[data-gate='opening'] {
+  --gate-ground: #a92b25;
+}
+[data-theme='dark'][data-gate='down'],
+[data-theme='dark'][data-gate='opening'] {
+  --gate-ground: #86201b;
+}
+
+.gate-ground {
+  background-color: var(--gate-ground);
+  transition: background-color 0.8s;
+}
+.gate-ground :focus-visible {
+  outline-color: #fff;
+}
+.gate-word {
+  margin: 12px 0 6px -3px;
+  font-size: clamp(64px, 19vw, 128px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+/* Gleiche Zeilenhöhe wie das kurze Wort, damit beim Wechsel nichts springt */
+.gate-word.long {
+  font-size: clamp(46px, 13vw, 92px);
+  line-height: clamp(64px, 19vw, 128px);
+}
+.gate-quip {
+  color: #cfe58a;
+}
+[data-gate='down'] .gate-quip,
+[data-gate='opening'] .gate-quip {
+  color: #ffe1dc;
+}
+
+/* Immer in Originalgröße und mittig: Vergrößert würden die offenen Bäume oben abgeschnitten */
+.scene {
+  display: block;
+  width: 720px;
+  max-width: none;
+  height: 210px;
+  margin-left: calc(50% - 360px);
+  overflow: visible;
+}
+.scene .ground { fill: rgb(0 0 0 / 0.13); }
+.scene .road { fill: #39415c; }
+.scene .mark { fill: none; stroke: #fff; stroke-width: 3; }
+.scene .rails { stroke: #c2cbe6; stroke-width: 2.5; }
+.scene .post rect { fill: #dfe4f2; }
+.scene .lamp rect { fill: #10172f; }
+.scene .lamp circle { fill: #45353f; }
+.scene .train { transition: transform 1.05s linear; }
+.scene .train .body { fill: #f2f4fa; }
+.scene .train .window { fill: #26387a; }
+.scene .train .stripe { fill: #abc950; }
+.scene .boom rect { fill: #fff; }
+.scene .boom path { fill: #d8352c; }
+.scene .boom { transition: transform 2.4s cubic-bezier(0.5, 0, 0.3, 1); }
+.scene .left { transform: rotate(-78deg); transform-origin: 237px 163px; }
+.scene .right { transform: rotate(78deg); transform-origin: 483px 163px; }
+.scene[data-state='down'] .boom { transform: rotate(0); }
+.scene[data-state='unknown'] .left { transform: rotate(-40deg); }
+.scene[data-state='unknown'] .right { transform: rotate(40deg); }
+.scene[data-state='down'] .lamp circle,
+.scene[data-state='closing'] .lamp circle { fill: #ff5a4d; }
+.scene[data-state='closing'] .lamp circle { animation: gate-blink 1s steps(2) infinite; }
+@keyframes gate-blink {
+  50% { fill: #45353f; }
+}
+
+.hour-bar {
+  display: flex;
+  height: 58px;
+  overflow: hidden;
+  background: var(--gate-white);
+  border: 3px solid var(--color-text);
+  border-radius: 8px 14px 14px 8px;
+}
+.hour-bar i { flex: none; }
+.hour-bar .up, .hour-key .up { background: var(--gate-white); }
+.hour-bar .down, .hour-key .down { background: var(--gate-red); }
+.hour-bar .maybe, .hour-key .maybe {
+  background: repeating-linear-gradient(115deg, var(--gate-red) 0 4px, var(--gate-white) 4px 9px);
+}
+.hour-key i {
+  display: inline-block;
+  width: 22px;
+  height: 14px;
+  margin-right: 8px;
+  vertical-align: -2px;
+  border: 1px solid var(--color-text);
+  border-radius: 3px;
+}
+.hour-pin {
+  position: absolute;
+  top: -9px;
+  width: 4px;
+  height: 76px;
+  margin-left: -2px;
+  background: var(--color-link);
+  border-radius: 2px;
+  box-shadow: 0 0 0 2px var(--color-page);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gate-ground, .scene .boom, .scene .train { transition: none; }
+  .scene .lamp circle { animation: none !important; }
+}

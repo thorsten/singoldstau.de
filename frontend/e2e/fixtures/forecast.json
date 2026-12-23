@@ -1,0 +1,196 @@
+{
+  "now": 1798028154,
+  "fetchedAt": 1798028154,
+  "closures": [
+    {
+      "from": 1798028790,
+      "to": 1798029000,
+      "early": 1798028750,
+      "late": 1798029040,
+      "trains": [
+        {
+          "type": "RE",
+          "number": "57419",
+          "destination": "Augsburg Hbf",
+          "direction": "augsburg",
+          "live": true,
+          "delayMin": 2,
+          "crossesAt": 1798028985
+        }
+      ]
+    },
+    {
+      "from": 1798029810,
+      "to": 1798030020,
+      "early": 1798029770,
+      "late": 1798030060,
+      "trains": [
+        {
+          "type": "BRB",
+          "number": "62751",
+          "destination": "Augsburg Hbf",
+          "direction": "augsburg",
+          "live": true,
+          "delayMin": 0,
+          "crossesAt": 1798030005
+        }
+      ]
+    },
+    {
+      "from": 1798030110,
+      "to": 1798030350,
+      "early": 1798030070,
+      "late": 1798030390,
+      "trains": [
+        {
+          "type": "RE",
+          "number": "57530",
+          "destination": "Memmingen",
+          "direction": "sued",
+          "live": true,
+          "delayMin": 0,
+          "crossesAt": 1798030335
+        },
+        {
+          "type": "RE",
+          "number": "57510",
+          "destination": "Bad Wörishofen",
+          "direction": "sued",
+          "live": true,
+          "delayMin": 0,
+          "crossesAt": 1798030335
+        }
+      ]
+    },
+    {
+      "from": 1798031610,
+      "to": 1798031850,
+      "early": 1798031570,
+      "late": 1798031890,
+      "trains": [
+        {
+          "type": "BRB",
+          "number": "62742",
+          "destination": "Füssen",
+          "direction": "sued",
+          "live": true,
+          "delayMin": 0,
+          "crossesAt": 1798031835
+        }
+      ]
+    },
+    {
+      "from": 1798032150,
+      "to": 1798032390,
+      "early": 1798032110,
+      "late": 1798032570,
+      "trains": [
+        {
+          "type": "RE",
+          "number": "57418",
+          "destination": "Kempten(Allgäu)Hbf",
+          "direction": "sued",
+          "live": false,
+          "delayMin": 0,
+          "crossesAt": 1798032375
+        }
+      ]
+    },
+    {
+      "from": 1798033410,
+      "to": 1798033620,
+      "early": 1798033370,
+      "late": 1798033660,
+      "trains": [
+        {
+          "type": "BRB",
+          "number": "62755",
+          "destination": "Augsburg Hbf",
+          "direction": "augsburg",
+          "live": true,
+          "delayMin": 0,
+          "crossesAt": 1798033605
+        }
+      ]
+    },
+    {
+      "from": 1798034970,
+      "to": 1798035210,
+      "early": 1798034930,
+      "late": 1798035250,
+      "trains": [
+        {
+          "type": "BRB",
+          "number": "62744",
+          "destination": "Buchloe",
+          "direction": "sued",
+          "live": true,
+          "delayMin": 0,
+          "crossesAt": 1798035195
+        }
+      ]
+    },
+    {
+      "from": 1798035870,
+      "to": 1798036080,
+      "early": 1798035830,
+      "late": 1798036260,
+      "trains": [
+        {
+          "type": "RE",
+          "number": "57423",
+          "destination": "Augsburg Hbf",
+          "direction": "augsburg",
+          "live": false,
+          "delayMin": 0,
+          "crossesAt": 1798036065
+        }
+      ]
+    },
+    {
+      "from": 1798036770,
+      "to": 1798037220,
+      "early": 1798036730,
+      "late": 1798037260,
+      "trains": [
+        {
+          "type": "BRB",
+          "number": "62746",
+          "destination": "Marktoberdorf",
+          "direction": "sued",
+          "live": true,
+          "delayMin": 0,
+          "crossesAt": 1798036995
+        },
+        {
+          "type": "BRB",
+          "number": "62759",
+          "destination": "Augsburg Hbf",
+          "direction": "augsburg",
+          "live": true,
+          "delayMin": 0,
+          "crossesAt": 1798037205
+        }
+      ]
+    },
+    {
+      "from": 1798038150,
+      "to": 1798038390,
+      "early": 1798038110,
+      "late": 1798038430,
+      "trains": [
+        {
+          "type": "BRB",
+          "number": "62748",
+          "destination": "Füssen",
+          "direction": "sued",
+          "live": true,
+          "delayMin": 0,
+          "crossesAt": 1798038375
+        }
+      ]
+    }
+  ],
+  "measured": 0,
+  "reports": []
+}
