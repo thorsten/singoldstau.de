@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "c97e5596c933402f4c9339c758889a4b",
+    "content-hash": "4762f45809bd8adecb4382badd3acc60",
     "packages": [
         {
             "name": "doctrine/collections",
@@ -5176,16 +5176,16 @@
     "packages-dev": [
         {
             "name": "carthage-software/mago",
-            "version": "1.69.0",
+            "version": "1.69.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/carthage-software/mago.git",
-                "reference": "bd378759f2bb99350d29d3df49d92f61cfd1f4d4"
+                "reference": "282b3110f819ce2a1db657a2c3a9975fe6dc658d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/carthage-software/mago/zipball/bd378759f2bb99350d29d3df49d92f61cfd1f4d4",
-                "reference": "bd378759f2bb99350d29d3df49d92f61cfd1f4d4",
+                "url": "https://api.github.com/repos/carthage-software/mago/zipball/282b3110f819ce2a1db657a2c3a9975fe6dc658d",
+                "reference": "282b3110f819ce2a1db657a2c3a9975fe6dc658d",
                 "shasum": ""
             },
             "require": {
@@ -5228,7 +5228,7 @@
             ],
             "support": {
                 "issues": "https://github.com/carthage-software/mago/issues",
-                "source": "https://github.com/carthage-software/mago/tree/1.69.0"
+                "source": "https://github.com/carthage-software/mago/tree/1.69.1"
             },
             "funding": [
                 {
@@ -5236,8 +5236,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-23T11:48:42+00:00",
-            "published-time": "2026-12-23T11:49:39+00:00"
+            "time": "2026-12-23T16:28:46+00:00",
+            "published-time": "2026-12-23T16:35:40+00:00"
         },
         {
             "name": "dama/doctrine-test-bundle",
