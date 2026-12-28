@@ -30,6 +30,8 @@ export default defineConfig({
     globals: false,
     setupFiles: ['./src/test/setup.ts'],
     css: false,
+    // Der erste Test je Datei zahlt den ersten Render. Im Container auf einem langsamen Volume reichten die 5 s Vorgabe nicht
+    testTimeout: 20_000,
     // e2e/*.spec.ts gehören Playwright (npm run e2e)
     exclude: [...configDefaults.exclude, 'e2e/**'],
     coverage: {
