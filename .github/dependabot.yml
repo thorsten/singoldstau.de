@@ -1,5 +1,9 @@
 # Wöchentliche Abhängigkeits-Updates. Commit-Präfixe fest auf "build(deps)" bzw. "ci(deps)",
 # weil "include: scope" für Dev-Pakete "deps-dev" erzeugt, das commitlint nicht erlaubt.
+#
+# cooldown: Eine Version wird erst vorgeschlagen, wenn sie 7 Tage alt ist (Schutz vor kompromittierten Releases, die meist
+# binnen Tagen auffallen). Gilt nicht für Sicherheitsupdates, die kommen sofort. Minor- und Patch-Updates merged der Job
+# "dependabot-merge" in ci.yml nach grüner CI von selbst.
 version: 2
 
 updates:
@@ -10,6 +14,8 @@ updates:
       day: monday
       time: '06:00'
       timezone: Europe/Berlin
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 10
     commit-message:
       prefix: build(deps)
@@ -28,6 +34,8 @@ updates:
       day: monday
       time: '06:00'
       timezone: Europe/Berlin
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 10
     commit-message:
       prefix: build(deps)
@@ -48,6 +56,8 @@ updates:
       day: monday
       time: '06:00'
       timezone: Europe/Berlin
+    cooldown:
+      default-days: 7
     commit-message:
       prefix: ci(deps)
     groups:
@@ -63,6 +73,8 @@ updates:
       day: monday
       time: '06:00'
       timezone: Europe/Berlin
+    cooldown:
+      default-days: 7
     commit-message:
       prefix: build(docker)
 
@@ -73,6 +85,8 @@ updates:
       day: monday
       time: '06:00'
       timezone: Europe/Berlin
+    cooldown:
+      default-days: 7
     commit-message:
       prefix: build(docker)
     # MariaDB muss zur CI (ci.yml), zu serverVersion in DATABASE_URL und zum Hosting passen:

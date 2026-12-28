@@ -98,3 +98,34 @@ jobs:
         run: npm run e2e
       - name: Lighthouse budget
         run: npm run lighthouse
+
+  # Minor- und Patch-Updates von Dependabot gehen ohne Review nach main, aber nur hinter allen Jobs oben. Major-Updates und
+  # alles, dessen Versionssprung Dependabot nicht einordnen kann (z. B. manche Docker-Tags), bleiben offen. Die 7 Tage
+  # Wartezeit je Version stehen als cooldown in dependabot.yml.
+  dependabot-merge:
+    name: Dependabot auto-merge (minor, patch)
+    needs: [commitlint, backend, frontend]
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.user.login == 'dependabot[bot]' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      # Auf den Commit gepinnt, weil dieser Job schreiben darf. Dependabot hält SHA und Kommentar aktuell.
+      - name: Dependabot metadata
+        id: metadata
+        uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      # --auto: merged sofort, wenn nichts mehr aussteht, und wartet sonst auf die Regeln des Branches
+      - name: Merge
+        if: >-
+          steps.metadata.outputs.update-type == 'version-update:semver-minor' ||
+          steps.metadata.outputs.update-type == 'version-update:semver-patch'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+        run: gh pr merge --auto --rebase "$PR_URL"

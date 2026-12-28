@@ -99,3 +99,16 @@ Anders als bei Singoldtakt (ISO 8601), weil Modell und Oberfläche mit den Zeite
 
 Es gilt dasselbe wie für Singoldtakt: Die Anfrage an die Bahn vom 22.12.2026 zu den Nutzungsrechten an OpenBoards ist
 unbeantwortet.
+
+## Dependabot: Minor und Patch von selbst, nach 7 Tagen
+
+Minor- und Patch-Updates merged der Job `dependabot-merge` in `ci.yml`, sobald Commitlint, Backend und Frontend grün sind.
+Er hängt per `needs` an diesen Jobs und braucht deshalb keine Branch-Regel. Major-Updates bleiben offen, ebenso Updates,
+deren Versionssprung Dependabot nicht einordnet.
+
+Gegen kompromittierte Releases schlägt Dependabot eine Version erst vor, wenn sie 7 Tage alt ist (`cooldown` in
+`dependabot.yml`). Für Sicherheitsupdates gilt die Wartezeit nicht, das lässt GitHub nicht einstellen: Sie kommen sofort
+und werden als Minor oder Patch auch sofort gemerged.
+
+Der Merge läuft mit dem `GITHUB_TOKEN` und löst deshalb weder CI noch Deploy auf `main` aus. Live geht ein Update mit dem
+nächsten eigenen Push oder mit einem von Hand gestarteten Deploy.
